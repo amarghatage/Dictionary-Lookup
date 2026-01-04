@@ -1,0 +1,18 @@
+{
+  "name": "flask-dictionary-app",
+  "version": "1.0.0",
+  "description": "A Flask web application for fetching word meanings using Tailwind CSS.",
+  "main": "app.py",
+  "scripts": {
+    "build": "tailwindcss build src/styles/input.css -o static/css/styles.css",
+    "watch": "tailwindcss build src/styles/input.css -o static/css/styles.css --watch"
+  },
+  "dependencies": {
+    "tailwindcss": "^2.2.19",
+    "postcss": "^8.4.6",
+    "autoprefixer": "^10.4.2"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}

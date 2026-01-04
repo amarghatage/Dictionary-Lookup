@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-lg shadow p-6">
+  <h1 class="text-2xl font-semibold mb-4">Dictionary Lookup</h1>
+
+  <form method="post" class="space-y-4">
+    <div>
+      <label for="word" class="block text-sm font-medium text-gray-700 mb-1">Enter word</label>
+      <input id="word" name="word" value="{{ word }}" required
+        class="w-full rounded-md border border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 p-2" />
+    </div>
+
+    <div>
+      <button type="submit"
+        class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Find Meaning</button>
+    </div>
+  </form>
+
+  <div class="mt-6">
+    {% if meaning %}
+      <label class="block text-sm font-medium text-gray-700">Meaning</label>
+      <div class="mt-2 p-4 bg-gray-50 border rounded text-gray-800">{{ meaning }}</div>
+      {% if source %}
+        <p class="mt-2 text-xs text-gray-500">Source: <a href="{{ source }}" target="_blank" class="underline">{{ source }}</a></p>
+      {% endif %}
+    {% elif error %}
+      <div class="mt-2 p-4 bg-red-50 border border-red-200 text-red-700 rounded">{{ error }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
